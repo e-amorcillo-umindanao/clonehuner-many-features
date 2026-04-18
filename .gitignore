@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.spec
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# App data (user-specific)
+config.json
+history.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# PyInstaller output
+*.exe
+*.app
+*.dmg
+*.pkg
+
+# Logs
+*.log
+
+# Old project folder (not part of CloneHunter)
+duplicate_media_finder/

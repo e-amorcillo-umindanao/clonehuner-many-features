@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8
+
+      - name: Lint with flake8
+        run: |
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Test core imports
+        run: |
+          python -c "from clonehunter.core.hasher import find_exact_duplicates; print('hasher OK')"
+          python -c "from clonehunter.core.phash import find_near_duplicate_images; print('phash OK')"
+          python -c "from clonehunter.core.quality_analyzer import QualityReport; print('quality OK')"
+          python -c "from clonehunter.core.heic_converter import find_heic_files; print('heic OK')"
+          python -c "from clonehunter.utils.file_utils import get_file_size_str; print('utils OK')"
+          python -c "from clonehunter.core.scanner import run_scan; print('scanner OK')"
